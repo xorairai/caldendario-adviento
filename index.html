@@ -325,9 +325,15 @@
             padding: 15px;
             margin: 15px 0;
             display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .music-header {
+            display: flex;
             align-items: center;
             gap: 15px;
-            text-align: left;
         }
 
         .music-icon {
@@ -358,6 +364,24 @@
             color: var(--hk-dark);
             margin: 0;
         }
+
+        .music-btn {
+            display: inline-block;
+            background: var(--hk-hotpink);
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+            transition: 0.2s;
+        }
+
+        .music-btn:hover {
+            background: #e63946;
+        }
     </style>
 </head>
 <body>
@@ -386,20 +410,22 @@
             2: { 
                 title: "Día 2: Congratulations 🎧", 
                 text: "tu mi Ariana yyo tu Mac 💝",
-                music: { artist: "Mac Miller", song: "Congratulations", quote: "The divine feminine... tu mi Ariana yyo tu Mac 💝" }
+                music: { artist: "Mac Miller", song: "Congratulations", quote: "The divine feminine... tu mi Ariana yyo tu Mac 💝", link: "https://www.youtube.com/watch?v=J_OXRwZ4B8Q" }
             },
             3: { 
                 title: "Día 3: Las Flores 🌸", 
-                text: "JAJAJAJA esa fto me la tome antes de ir a dejarte las flores, fue tanto el disoceo q se me olvido pedirte pololeo, diosqtontoo",
-                img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80"
+                text: "JAJAJAJA esa fto me la tome antes de ir a dejarte las flores, fue tanto el disoceo q se me olvido pedirte pololeo, diosqtontoo" 
+                img: flores.jpeg         
             },
             4: { 
                 title: "Día 4: Las bancas del parque 🌙", 
                 text: "Nose si te acuerdas cndo te acostaste en mi, en las bancas del parque para ver la velada MSNJSSNSJ nunca pensé q te gustarían ese tipo d cosas, en el momento me pareció chistoso dsp le agarré cariño a ese recuerdo, me sentía calido a tu lado y no solo del físico" 
+                img: velada.jpg
             },
             5: { 
                 title: "Día 5: La Tormenta y la Película 🎬", 
                 text: "Cmo cuando estaba tan decidido a traerte a la casa q t fui a buscar en una tormenta uynooqpensaba, casi t me resfrias, meacuerdo q puse esa pelicula toda fome de terror yyo jurando q era bnisimaa NDKDKF perdon qmalaqfue" 
+                img: tormenta.jpeg
             },
             6: { 
                 title: "Día 6: Cocinar Contigo 🍓", 
@@ -424,7 +450,7 @@
             11: { 
                 title: "Día 11: Verte Cerquita 🎶", 
                 text: "Un tema especial que nos conecta. Ponle play y siente la buena vibra.",
-                music: { artist: "Movimiento Original", song: "Verte Cerquita", quote: "De la letra que tanto nos gusta..." }
+                music: { artist: "Movimiento Original", song: "Verte Cerquita", quote: "De la letra que tanto nos gusta...", link: "https://www.youtube.com/watch?v=5rT8g-J1w9Y" }
             },
             12: { 
                 title: "Día 12: ¡El Destino! 🔮", 
@@ -440,22 +466,22 @@
             },
             15: { 
                 title: "Día 15: Diferentes pero unidos 💫", 
-                text: "Apesar d q igl tenemos algunas discusiones seguido entiendo q somos diferentes, venimos d familias diferentes, creencias diferentes, formas differentes d amar... lo valioso es la diferencia el uno al otro y el cómo nos une como persona. Me gusta q seamos diferentes porque es lo q mas nos une." 
+                text: "Apesar d q igl tenemos algunas discusiones seguido entiendo q somos diferentes, venimos d familias diferentes, creencias differentes, formas differentes d amar... lo valioso es la diferencia el uno al otro y el cómo nos une como persona. Me gusta q seamos diferentes porque es lo q mas nos une." 
             },
             16: { 
                 title: "Día 16: Primer Día de Skincare 🧖‍♀️", 
-                text: "Primer día d skincare JAAJJAJAJJA qrisa me dio verte asi acostada tan dura cn la mascarilla asi... y cndo estoy cntigo descanzo d tdoo.",
-                img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" 
+                text: "Primer día d skincare JAAJJAJAJJA qrisa me dio verte asi acostada tan dura cn la mascarilla asi... y cndo estoy cntigo descanzo d tdoo." 
+                img: image sikncare.jpeg
             },
             17: { 
                 title: "Día 17: Panqueques & Nutella 🍓", 
-                text: "Mas lo q heiteaste mis panqueques q habian quedado bnisimos... mas lo q camine para encontrar nutella cn mi mama, como 10 negocios hasta que en la Esmeralda encontreee. Linda ella cmo corta las frutillas JAJAJJA",
-                img: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80" 
+                text: "Mas lo q heiteaste mis panqueques q habian quedado bnisimos... mas lo q camine para encontrar nutella cn mi mama, como 10 negocios hasta que en la Esmeralda encontreee. Linda ella cmo corta las frutillas JAJAJJA" 
+                img: panqq.jpeg
             },
             18: { 
                 title: "Día 18: Nuestra Música 🎀", 
                 text: "Siento que tenemos gustos parecidos d música, nos falta una salida d escuchar musiquita juntos, vamos poniendo una cada uno d un artista aleatorio qnosguste, y tu canción fav del, esmuybna digo yo, te dejo untemita q me recuerda atim. El tema q puse geminis es cariño de the marias por si tmb le puedes agregar así un diseño bonito.",
-                music: { artist: "The Marías", song: "Cariño", quote: "Un temita que me recuerda mucho a ti." }
+                music: { artist: "The Marías", song: "Cariño", quote: "Un temita que me recuerda mucho a ti.", link: "https://www.youtube.com/watch?v=0tU71j5cTqA" }
             },
             19: { 
                 title: "Día 19: El Boleto de Oro 🎫", 
@@ -464,7 +490,8 @@
             },
             20: { 
                 title: "Día 20: Tarde de Pintores 🎨", 
-                text: "LA VES Q PINTAMOS EL CUADRO JAJAJAJJA oooqmerei ese dia, yyo jurandome pintor francess el primeiro habia quedado tdo cute, y el otro tdo feo JSJSNNSSN tanfeo q creo q lo rompimos o algo nomeacuerdo yyo metale mezclando las pinturas y cdo llego a uno me dices qsi esta bn, yluego pintamos ytdo y dsp a ese mismo color le heche un poco mas de rojo y me dices ay cmo q ese color esta mas bnito DIOSSSS tequeria matar q indecisa qeras, faltan todavia hacer los cuadros d navidad y halowin, cmoqnunca nos ponemos deacuerdo q dispersos qsomos" 
+                text: "LA VES Q PINTAMOS EL CUADRO JAJAJAJJA oooqmerei ese dia, yyo jurandome pintor francess el primero habia quedado tdo cute, y el otro tdo feo JSJSNNSSN tanfeo q creo q lo rompimos o algo nomeacuerdo yyo metale mezclando las pinturas y cdo llego a uno me dices qsi esta bn, yluego pintamos ytdo y dsp a ese mismo color le heche un poco mas de rojo y me dices ay cmo q ese color esta mas bnito DIOSSSS tequeria matar q indecisa qeras, faltan todavia hacer los cuadros d navidad y halowin, cmoqnunca nos ponemos deacuerdo q dispersos qsomos" 
+                img: pointura.jpg
             },
             21: { 
                 title: "Día 21: La Carrera Clandestina 🏃‍♂️", 
@@ -473,7 +500,7 @@
             22: { 
                 title: "Día 22: Nothin' on You 🎵", 
                 text: "esta canción me recuerda a ti",
-                music: { artist: "B.o.B ft. Bruno Mars", song: "Nothin' on You", quote: "esta canción me recuerda a ti" }
+                music: { artist: "B.o.B ft. Bruno Mars", song: "Nothin' on You", quote: "esta canción me recuerda a ti", link: "https://www.youtube.com/watch?v=8Pa9x9fZBtY" }
             },
             23: { 
                 title: "Día 23: Chocolate Caliente & Minions 🎅", 
@@ -482,6 +509,7 @@
             24: { 
                 title: "Día 24: ¡Feliz Navidad, mi amor! 🎀🎄", 
                 text: "Yanavidaaad espero q la pases bn cn tus seres queridosss cn tdos tdos, q sea un momento bnito y d calidez, que bonitos recuerdos tengo cntigo espero poder haciendo masymas, estuve hablando cn el waton de traje rojo ymedijooo q si t podias quedar aca q alguien mass t iba a cubrir en la fabrica asiq no le dire a nadie q estas cnmigo ntp, cn mxo cariño yamor t deseo una feliz navidad ❄️❄️🎄🎄\n\n— Rai" 
+                img: ultima.jpeg
             }
         };
 
@@ -537,12 +565,15 @@
             if (data.music) {
                 htmlContent += `
                     <div class="music-player">
-                        <div class="music-icon">🎵</div>
-                        <div class="music-info">
-                            <h4>${data.music.song}</h4>
-                            <p>${data.music.artist}</p>
-                            <p style="font-style: italic; color: #ff477e; margin-top: 5px; font-weight: bold;">"${data.music.quote}"</p>
+                        <div class="music-header">
+                            <div class="music-icon">🎵</div>
+                            <div class="music-info">
+                                <h4>${data.music.song}</h4>
+                                <p>${data.music.artist}</p>
+                                <p style="font-style: italic; color: #ff477e; margin-top: 5px; font-weight: bold;">"${data.music.quote}"</p>
+                            </div>
                         </div>
+                        <a href="${data.music.link}" target="_blank" class="music-btn">▶ Escuchar canción en YouTube</a>
                     </div>
                 `;
             }
