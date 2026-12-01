@@ -1,1 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Calendario de Adviento - Edición Hello Kitty Navidad 🎀🎄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hk-pink: #ff85a2;
+            --hk-hotpink: #ff477e;
+            --hk-lightpink: #ffe5ec;
+            --hk-white: #ffffff;
+            --hk-red: #e63946;
+            --hk-gold: #ffd166;
+            --hk-dark: #592e38;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top, #fff0f3 0%, #ffb3c6 50%, #ff8fa3 100%);
+            color: var(--hk-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .falling-item {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-30px) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px 35px;
+            border-radius: 30px;
+            border: 4px solid var(--hk-hotpink);
+            box-shadow: 0 8px 25px rgba(255, 71, 126, 0.25);
+            position: relative;
+        }
+
+        header::before, header::after {
+            content: '';
+            position: absolute;
+            top: -22px;
+            width: 35px;
+            height: 30px;
+            background: #fff;
+            border: 4px solid var(--hk-hotpink);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+            z-index: -1;
+        }
+
+        header::before {
+            left: 30px;
+            transform: rotate(-15deg);
+        }
+
+        header::after {
+            right: 30px;
+            transform: rotate(15deg);
+        }
+
+        .bow-badge {
+            font-size: 2.2rem;
+            display: inline-block;
+            margin-bottom: -5px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.6rem;
+            color: var(--hk-hotpink);
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--hk-red);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 900px;
+            width: 100%;
+            z-index: 2;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            h1 { font-size: 2rem; }
+        }
+
+        .door {
+            aspect-ratio: 1;
+            background: var(--hk-white);
+            border: 3px solid var(--hk-pink);
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: 0 6px 15px rgba(255, 133, 162, 0.3);
+        }
+
+        .door::before {
+            content: '🎀';
+            position: absolute;
+            top: -12px;
+            right: -8px;
+            font-size: 1.4rem;
+            transform: rotate(15deg);
+        }
+
+        .door:hover {
+            transform: scale(1.06) translateY(-5px);
+            background: var(--hk-lightpink);
+            border-color: var(--hk-red);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .door .day-num {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: var(--hk-hotpink);
+        }
+
+        .door .lock-icon {
+            font-size: 0.95rem;
+            margin-top: 4px;
+            background: var(--hk-lightpink);
+            padding: 3px 10px;
+            border-radius: 12px;
+            color: var(--hk-red);
+            font-weight: 700;
+        }
+
+        .door.opened {
+            background: linear-gradient(135deg, #fff0f3, #ffe5ec);
+            border-color: var(--hk-red);
+        }
+
+        .door.locked {
+            background: #f9f9f9;
+            border-color: #ddd;
+            opacity: 0.7;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(89, 46, 56, 0.65);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--hk-white);
+            color: var(--hk-dark);
+            width: 100%;
+            max-width: 580px;
+            border-radius: 28px;
+            border: 5px solid var(--hk-pink);
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(255, 71, 126, 0.4);
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.75); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            font-size: 1.6rem;
+            background: var(--hk-lightpink);
+            color: var(--hk-hotpink);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--hk-hotpink);
+            color: #fff;
+        }
+
+        .modal-content h2 {
+            color: var(--hk-hotpink);
+            font-family: 'Pacifico', cursive;
+            font-size: 2.1rem;
+            margin-bottom: 15px;
+            padding-right: 25px;
+        }
+
+        .modal-content p {
+            font-size: 1.08rem;
+            line-height: 1.65;
+            margin-bottom: 20px;
+            text-align: left;
+            background: #fff9fa;
+            padding: 15px;
+            border-radius: 16px;
+            border: 2px dashed #ffc2d1;
+        }
+
+        .modal-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 3px solid var(--hk-pink);
+            margin-bottom: 15px;
+        }
+
+        .golden-ticket {
+            background: linear-gradient(135deg, #ffbe0b, #fb5607);
+            color: #fff;
+            padding: 22px;
+            border-radius: 18px;
+            border: 3px dashed #fff;
+            box-shadow: 0 6px 15px rgba(251, 86, 7, 0.3);
+            margin: 15px 0;
+        }
+
+        .golden-ticket h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .golden-ticket p {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            text-align: center;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .music-player {
+            background: var(--hk-lightpink);
+            border: 2px solid var(--hk-pink);
+            border-radius: 18px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .music-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-icon {
+            font-size: 2rem;
+            background: var(--hk-hotpink);
+            color: white;
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+        }
+
+        .music-info h4 {
+            color: var(--hk-red);
+            font-size: 1.15rem;
+            margin-bottom: 2px;
+        }
+
+        .music-info p {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.92rem;
+            color: var(--hk-dark);
+            margin: 0;
+        }
+
+        .music-btn {
+            display: inline-block;
+            background: var(--hk-hotpink);
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+            transition: 0.2s;
+        }
+
+        .music-btn:hover {
+            background: #e63946;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="bow-badge">🎀🎄🐱</div>
+        <h1>Nuestro Adviento</h1>
+        <p class="subtitle">24 días de amor, risas y magia navideña juntos ✨</p>
+    </header>
+
+    <div class="calendar-grid" id="grid"></div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const daysData = {
+            1: { 
+                title: "Día 1: Los primeros días 🎀", 
+                text: "Los primeros días q empezamos a salir me daba risa cmo siempre me pegabas JAJAAAJ maldadosa t gustaba trancarme laspiernas paraq me cayera (te sigue gustando pero t controlas unpco), y de apoco t fuiste hablandando y me dejaste entrar unpokito más a tu corazon, mgusta q siempre me dejes un espacio ahi porque me siento cómodo contigo" 
+            },
+            2: { 
+                title: "Día 2: Congratulations 🎧", 
+                text: "tu mi Ariana yyo tu Mac 💝",
+                music: { artist: "Mac Miller", song: "Congratulations", quote: "The divine feminine... tu mi Ariana yyo tu Mac 💝", link: "https://www.youtube.com/watch?v=J_OXRwZ4B8Q" }
+            },
+            3: { 
+                title: "Día 3: Las Flores 🌸", 
+                text: "JAJAJAJA esa fto me la tome antes de ir a dejarte las flores, fue tanto el disoceo q se me olvido pedirte pololeo, diosqtontoo",
+                img: "flores.jpeg"
+            },
+            4: { 
+                title: "Día 4: Las bancas del parque 🌙", 
+                text: "Nose si te acuerdas cndo te acostaste en mi, en las bancas del parque para ver la velada MSNJSSNSJ nunca pensé q te gustarían ese tipo d cosas, en el momento me pareció chistoso dsp le agarré cariño a ese recuerdo, me sentía calido a tu lado y no solo del físico",
+                img: "velada.jpeg"
+            },
+            5: { 
+                title: "Día 5: La Tormenta y la Película 🎬", 
+                text: "Cmo cuando estaba tan decidido a traerte a la casa q t fui a buscar en una tormenta uynooqpensaba, casi t me resfrias, meacuerdo q puse esa pelicula toda fome de terror yyo jurando q era bnisimaa NDKDKF perdon qmalaqfue",
+                img: "tormenta.jpeg"
+            },
+            6: { 
+                title: "Día 6: Cocinar Contigo 🍓", 
+                text: "Me acuerdo cndo me dijiste por primera ves q tmb t gustaba cocinar, diosss fue hermoso, no siempre se encuentra a alguien q le guste cocinar, solo dsp descubrí q se te queman hasta las galletas MSDNKSDI es mentira amor si las cosas t quedan ricas cómo los panqueques, me encanta cocinar cntigo 🥹" 
+            },
+            7: { 
+                title: "Día 7: Soñando Despierto 🌳", 
+                text: "Pones si te acuerde q la ves q viaje a competir a Santiago tú sabías q en todo lo q llevábamos saliendo nunca había soñado y te había dixo q había soñado cntigo bno creo q nunca me expliqué bn pero fue una vez q salimos a caminar con el grupo y yo me sentía súper enfermo y en eso fuimos a un parque súper grande lleno de verde y árboles y había cmo un matorral de árboles gigantes para q te hagas una idea era cmo un arbusto pero gigante de árboles, yo entre para ver cmo era y estaba súper lindo y en uno d ses veo cómo los rayos del sol pasaban por una parte y se veía súper lindo y habían unas bancas, luego me senté y vi un lugar cmo d pasto bngrande, la verdad es q me sentía súper tenso por el tema de la compe porque era cntra gente mas grade q yo y no me sentía muy bn de fuerzas por el tema d q estaba enfermo, pero en ese momento me sentía súper tranquilo, en el pasto q te dije nos imaginé a los dos acostaditos cn una manta y luego vi un perrito igualiiito al Theo pero en blanco, y nos imaginé a los dos ahi, sin nda q pensar o problemas externos, solo estábamos los dos y ya, por eso t digo q soñé despierto, fue un momento súper tranquilo y lindo, q aunq tenga mala memoria me quedó grabado para siempre, uyqlaro el texto perdón jej" 
+            },
+            8: { 
+                title: "Día 8: Las Notas y Lunitas 🌙💜", 
+                text: "me acuerdo cndo todavía no éramos nda nos poníamos canciones en las notas cn unas lunitas para dedicarla 💜🌝 yo obviamente era la luna negra no diré porque.... se me hacía chistoso y tierno a la ves" 
+            },
+            9: { 
+                title: "Día 9: Tus Ojitos ✨", 
+                text: "me encantan tus ojitos y no solo porque sean verdes y lindos sino en la manera q me miran cndo me das un beso, cndo me abrazas, cndo te ríes, cuando lloras, cuando te enojas, siempre veo algo de amor en ellos, veces me disoceo mirándolos es cmo cndo te quedas pegado viendo la luna, pues el mismo sentimiento." 
+            },
+            10: { 
+                title: "Día 10: Lunares y Estrellitas 🌟", 
+                text: "me gustan tus lunares, si fuera por mí me pasaría tooodo el día contándolo y mirándolos, es cómo cuando pasas por un jardín lindo y empiezas a contar las flores, aveces me quedo pegado viéndolos, sn cmo estrellitas y tu eres la estrella q mas brilla, me gusta ese q es en forma de corazon en tu cachetem.\npd: por cada lunar q tienes es un beso q me debes 🥹" 
+            },
+            11: { 
+                title: "Día 11: Verte Cerquita 🎶", 
+                text: "temita para ti q me recuerda mxo .",
+                music: { artist: "Movimiento Original", song: "Verte Cerquita", quote: "De la letra que tanto nos gusta...", link: "https://www.youtube.com/watch?v=5rT8g-J1w9Y" }
+            },
+            12: { 
+                title: "Día 12: ¡El Destino! 🔮", 
+                text: "Q risa me dio q tuviera tantas coincidencias con tu familia, cndo supe q tu papá hacía las polleras EN EL CLUBQ ESTABA YO, ósea que chancee habías, aparte trabaja con mi tioo, luego tu mamá q conocía d hace rato a mi mama, cmo q siempre estuvimos conectados pero no sabíamos hasta ahora… el destino MDKDDJDJ" 
+            },
+            13: { 
+                title: "Día 13: El misterio del CF 🙄", 
+                text: "Cndo me metiste a cf Y NO ME HABLASTE NUNCA, q pretendías q pasara si nunca me hablabas, q estrés me dio eso MDKJDJKS en plan y esta niña que, te tuve q hablar yo para iniciar la conversación 🙄 de puro q queria saber q querias" 
+            },
+            14: { 
+                title: "Día 14: El primo trucho (Tomás) 😂", 
+                text: "Cndo el tomas me dijo q eras su prima putaqmerei, q chance había tmb d q uno d mis amigos cercanos fuera tmb el primo d la niña cn la q hablaba... al final ni primos eran, pero bno aun sigue siendo familia el culon ese 😂" 
+            },
+            15: { 
+                title: "Día 15: Diferentes pero unidos 💫", 
+                text: "Apesar d q igl tenemos algunas discusiones seguido entiendo q somos differentes, venimos d familias differentes, creencias differentes, formas differentes d amar, valores diferentes, entonces no podemos esperar el no tener desacuerdos o discusiones si nuestra forma de amar es diferente, o no esperar el hacer daño a la otra persona si pensamos diferentes aunq sea sin querer, lo valioso es la diferencia el uno al otro y el cómo nos une como persona. Me gusta q seamos differentes porque es lo q mas nos une." 
+            },
+            16: { 
+                title: "Día 16: Primer Día de Skincare 🧖‍♀️", 
+                text: "Primer día d skincare JAAJJAJAJJA qrisa me dio verte asi acostada tan dura cn la mascarilla tda quieta, tenemos q hacer mas dias d skincare , hayq comprar ese q es cmo d gel q va abajo del ojocreo, mgusta cndo hacemos esto pq igl me relajo y cndo estoy cntigo descanzo d tdoo.",
+                img: "image sikncare.jpeg"
+            },
+            17: { 
+                title: "Día 17: Panqueques & Nutella 🍓", 
+                text: "Mas lo q heiteaste mis panqueques q habian quedado bnisimos... mas lo q camine para encontrar nutella cn my mama, como 10 negocios hasta que en la Esmeralda encontreee. Linda ella cmo corta las frutillas JAJAJJA",
+                img: "panqq.jpeg"
+            },
+            18: { 
+                title: "Día 18: Nuestra Música 🎀", 
+                text: "Siento que tenemos gustos parecidos d música, nos falta una salida d escuchar musiquita juntos, vamos poniendo una cada uno d un artista aleatorio qnosguste, y tu canción fav del, esmuybna digo yo, te dejo untemita q me recuerda atim.",
+                music: { artist: "The Marías", song: "Cariño", quote: "Un temita que me recuerda mucho a ti.", link: "https://www.youtube.com/watch?v=0tU71j5cTqA" }
+            },
+            19: { 
+                title: "Día 19: El Boleto de Oro 🎫", 
+                text: "vale por un dia de lo q usted quiera hacer y no me puedo negar, cmo el de wiliwonka jej",
+                ticket: true
+            },
+            20: { 
+                title: "Día 20: Tarde de Pintores 🎨", 
+                text: "LA VES K PINTAMOS EL CUADRO JAJAJAJJA oooqmerei ese dia, yyo jurandome pintor francess el primero habia quedado tdo cute, y el otro tdo feo JSJSNNSSN tanfeo q creo q lo rompimos o algo nomeacuerdo yyo metale mezclando las pinturas y cdo llego a uno me dices qsi esta bn, yluego pintamos ytdo y dsp a ese mismo color le heche un poco mas de rojo y me dices ay cmo q ese color esta mas bnito DIOSSSS tequeria matar q indecisa qeras, faltan todavia hacer los cuadros d navidad y halowin, cmoqnunca nos ponemos deacuerdo q dispersos qsomos",
+                img: "pointura.jpg"
+            },
+            21: { 
+                title: "Día 21: La Carrera Clandestina 🏃‍♂️", 
+                text: "Cndo me escape de mi casa corriendo hasta la tuya JAJAJAAJAAJA no habia hecho tanto cardio enmivida, diossqmanera d correr y no pasabaa niun solo colectivo yme canse d esperar y dije ahhhh mjr me voy corriendo y ya, hubo un momento q agarre mxa velocidad pq iba en bajada, esa q esta por la parte d atras del super y casi me mato contra la calle, cndo llegue estaba q se me salia el corazon, me latia a 1000 yo no t queria preocupar pero habia veces q te veia borroso, yocreo q fue pq no comi nda antes d salir, tucrees? jej dsp llego y yo t habia dixo q no habia podido traer la moxila d minion KWKMFKD qmentiroso, tdo para guardar el secreto, cndo me dijiste q casi te la compras casi muero, fallaba tdo mi plan, menos mal qno la compraste" 
+            },
+            22: { 
+                title: "Día 22: Nothin' on You 🎵", 
+                text: "esta canción me recuerda a ti",
+                music: { artist: "B.o.B ft. Bruno Mars", song: "Nothin' on You", quote: "esta canción me recuerda a ti", link: "https://www.youtube.com/watch?v=8Pa9x9fZBtY" }
+            },
+            23: { 
+                title: "Día 23: Chocolate Caliente & Minions 🎅", 
+                text: "Mañanaaa navidaddd uuuuuu cmo no hagamos el chocolate calienteeee, tenemos q hacer eso y alguna otra receta ricaa, armamos un arbolito pero le pegamos minons, habia visto uno d cartulina tipo un arbol asi bnhecho, y nosotros le dibujabamos los minons y se los pegabamos es bna idea digo yo, o de la olademomio. tmb hace pco estaba hablando cn el viejo ese gordo q reparte regalos, me dijo q le faltaba un duende en su fabrica y creo q se qn es.... devuelvete ahora dijo q t iba a poner en la lista negra🎅🎅🎄🎄" 
+            },
+            24: { 
+                title: "Día 24: ¡Feliz Navidad, mi amor! 🎀🎄", 
+                text: "Yanavidaaad espero q la pases bn cn tus seres queridosss cn tdos tdos, q sea un momento bnito y d calidez, que bonitos recuerdos tengo cntigo espero poder haciendo masymas, estuve hablando cn el waton de traje rojo ymedijooo q si t podias quedar aca q alguien mass t iba a cubrir en la fabrica asiq no le dire a nadie q estas cnmigo ntp, cn mxo cariño yamor t deseo una feliz navidad y ojala t pueda dar este msj en mas navidades, ❄️❄️🎄🎄\n\n— Rai",
+                img: "ultima.jpeg"
+            }
+        };
+
+        const grid = document.getElementById('grid');
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.getElementById('closeModal');
+
+        const currentDate = new Date().getDate();
+        const currentMonth = new Date().getMonth() + 1;
+
+        for (let i = 1; i <= 24; i++) {
+            const door = document.createElement('div');
+            door.classList.add('door');
+            
+            const isUnlocked = (currentMonth > 12 || (currentMonth === 12 && currentDate >= i));
+
+            door.innerHTML = `
+                <div class="day-num">${i}</div>
+                <div class="lock-icon">${isUnlocked ? 'Abrir 🎀' : '🔒 Dic ' + i}</div>
+            `;
+
+            if (isUnlocked) {
+                door.classList.add('opened');
+                door.addEventListener('click', () => openBox(i));
+            } else {
+                door.classList.add('locked');
+                door.addEventListener('click', () => {
+                    alert("🎀 ¡Epa! Esta cajita de Hello Kitty se abre el " + i + " de diciembre 🎄✨");
+                });
+            }
+
+            grid.appendChild(door);
+        }
+
+        function openBox(day) {
+            const data = daysData[day];
+            let htmlContent = `<h2>${data.title}</h2>`;
+
+            if (data.img) {
+                htmlContent += `<img src="${data.img}" alt="Recuerdo">`;
+            }
+
+            if (data.ticket) {
+                htmlContent += `
+                    <div class="golden-ticket">
+                        <h3>🎫 BOLETO DE ORO 🎀</h3>
+                        <p>Vale por un día entero haciendo lo que ella quiera y sin poder negarse a nada. ¡Válido por siempre!</p>
+                    </div>
+                `;
+            }
+
+            if (data.music) {
+                htmlContent += `
+                    <div class="music-player">
+                        <div class="music-header">
+                            <div class="music-icon">🎵</div>
+                            <div class="music-info">
+                                <h4>${data.music.song}</h4>
+                                <p>${data.music.artist}</p>
+                                <p style="font-style: italic; color: #ff477e; margin-top: 5px; font-weight: bold;">"${data.music.quote}"</p>
+                            </div>
+                        </div>
+                        <a href="${data.music.link}" target="_blank" class="music-btn">▶ Escuchar canción en YouTube</a>
+                    </div>
+                `;
+            }
+
+            htmlContent += `<p style="white-space: pre-line;">${data.text}</p>`;
+
+            modalBody.innerHTML = htmlContent;
+            modal.classList.add('active');
+        }
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        const kawaiiSymbols = ['❄️', '🎀', '🌸', '✨', '💖', '🎄'];
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.innerText = kawaiiSymbols[Math.floor(Math.random() * kawaiiSymbols.length)];
+            item.style.left = Math.random() * window.innerWidth + 'px';
+            item.style.fontSize = (Math.random() * 14 + 12) + 'px';
+            item.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            item.style.opacity = Math.random() * 0.6 + 0.4;
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 7000);
+        }
+
+        setInterval(createFallingItem, 250);
+    </script>
+</body>
+</html>
