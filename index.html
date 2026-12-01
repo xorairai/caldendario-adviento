@@ -69,6 +69,7 @@
         .door .day-num { font-family: 'Pacifico', cursive; font-size: 2.2rem; color: var(--hk-hotpink); }
         .door .lock-icon { font-size: 0.95rem; margin-top: 4px; background: var(--hk-lightpink); padding: 3px 10px; border-radius: 12px; color: var(--hk-red); font-weight: 700; }
         .door.opened { background: linear-gradient(135deg, #fff0f3, #ffe5ec); border-color: var(--hk-red); }
+        .door.locked { background: #f9f9f9; border-color: #ddd; opacity: 0.7; }
         .modal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(89, 46, 56, 0.65); backdrop-filter: blur(6px);
@@ -137,7 +138,7 @@
             20: { title: "Día 20: Tarde de Pintores 🎨", text: "LA VES K PINTAMOS EL CUADRO JAJAJAJJA oooqmerei ese dia, yyo jurandome pintor francess el primero habia quedado tdo cute, y el otro tdo feo JSJSNNSSN tanfeo q creo q lo rompimos o algo nomeacuerdo yyo metale mezclando las pinturas y cdo llego a uno me dices qsi esta bn, yluego pintamos ytdo y dsp a ese mismo color le heche un poco mas de rojo y me dices ay cmo q ese color esta mas bnito DIOSSSS tequeria matar q indecisa qeras, faltan todavia hacer los cuadros d navidad y halowin, cmoqnunca nos ponemos deacuerdo q dispersos qsomos", img: "pointura.jpg" },
             21: { title: "Día 21: La Carrera Clandestina 🏃‍♂️", text: "Cndo me escape de mi casa corriendo hasta la tuya JAJAJAAJAAJA no habia hecho tanto cardio enmivida, diossqmanera d correr y no pasabaa niun solo colectivo yme canse d esperar y dije ahhhh mjr me voy corriendo y ya, hubo un momento q agarre mxa velocidad pq iba en bajada, esa q esta por la parte d atras del super y casi me mato contra la calle, cndo llegue estaba q se me salia el corazon, me latia a 1000 yo no t queria preocupar pero habia veces q te veia borroso, yocreo q fue pq no comi nda antes d salir, tucrees? jej dsp llego y yo t habia dixo q no habia podido traer la moxila d minion KWKMFKD qmentiroso, tdo para guardar el secreto, cndo me dijiste q casi te la compras casi muero, fallaba tdo mi plan, menos mal qno la compraste" },
             22: { title: "Día 22: Nothin' on You 🎵", text: "esta canción me recuerda a ti", music: { artist: "B.o.B ft. Bruno Mars", song: "Nothin' on You", quote: "esta canción me recuerda a ti", link: "https://www.youtube.com/watch?v=8Pa9x9fZBtY" } },
-            23: { title: "Día 23: Chocolate Caliente & Minions 🎅", text: "Mañanaaa navidaddd uuuuuu cmo no hagamos el chocolate calienteeee, tenemos q hacer eso y alguna otra receta ricaa, armamos un arbolito pero le pegamos minons, habia visto uno d cartulina tipo un arbol asi bnhecho, y nosotros le dibujabamos los minons y se los pegabamos es bna idea digo yo, o de la olademomio. tmb hace pco estaba hablando cn el viejo ese gordo q reparte regalos, me dijo q le faltaba un duende en su fabrica y creo q se qn es.... devuelvete ahora dijo q t iba a poner en la lista negra🎅🎅🎄🎄" },
+            23: { title: "Día 23: Chocolate Caliente & Minions 🎅", text: "Mañanaaa navidaddd uuuuuu cmo no hagamos el chocolate calienteeee, tenemos q hacer eso y alguna otra receta ricaa, armamos un arbolito pero le pegamos minons, habia visto uno d cartulina tipo un arbol asi bnhecho, y nosotros le dibujabamos los minons y se los pegabamos es bna idea digo yo, o de la olademomio. tmb hace pco estaba hablando cn el viejo ese gordo q reparte regalos, merijo q le faltaba un duende en su fabrica y creo q se qn es.... devuelvete ahora dijo q t iba a poner en la lista negra🎅🎅🎄🎄" },
             24: { title: "Día 24: ¡Feliz Navidad, mi amor! 🎀🎄", text: "Yanavidaaad espero q la pases bn cn tus seres queridosss cn tdos tdos, q sea un momento bnito y d calidez, que bonitos recuerdos tengo cntigo espero poder haciendo masymas, estuve hablando cn el waton de traje rojo ymedijooo q si t podias quedar aca q alguien mass t iba a cubrir en la fabrica asiq no le dire a nadie q estas cnmigo ntp, cn mxo cariño yamor t deseo una feliz navidad ❄️❄️🎄🎄\n\n— Rai", img: "ultima.jpeg" }
         };
 
@@ -146,14 +147,31 @@
         const modalBody = document.getElementById('modalBody');
         const closeModal = document.getElementById('closeModal');
 
+        const currentDate = new Date().getDate();
+        const currentMonth = new Date().getMonth() + 1;
+
         for (let i = 1; i <= 24; i++) {
             const door = document.createElement('div');
-            door.classList.add('door', 'opened');
+            door.classList.add('door');
+            
+            // Lógica de bloqueo por fecha (Diciembre: mes 12)
+            const isUnlocked = (currentMonth > 12 || (currentMonth === 12 && currentDate >= i));
+
             door.innerHTML = `
                 <div class="day-num">${i}</div>
-                <div class="lock-icon">Abrir 🎀</div>
+                <div class="lock-icon">${isUnlocked ? 'Abrir 🎀' : '🔒 Dic ' + i}</div>
             `;
-            door.addEventListener('click', () => openBox(i));
+
+            if (isUnlocked) {
+                door.classList.add('opened');
+                door.addEventListener('click', () => openBox(i));
+            } else {
+                door.classList.add('locked');
+                door.addEventListener('click', () => {
+                    alert("🎀 ¡Epa! Esta cajita de Hello Kitty se abre el " + i + " de diciembre 🎄✨");
+                });
+            }
+
             grid.appendChild(door);
         }
 
