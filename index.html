@@ -158,28 +158,17 @@
             transform: rotate(15deg);
         }
 
-        .door:hover:not(.locked) {
+        .door:hover {
             transform: scale(1.06) translateY(-5px);
             background: var(--hk-lightpink);
             border-color: var(--hk-red);
             box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
         }
 
-        .door.locked {
-            background: rgba(255, 255, 255, 0.65);
-            border-style: dashed;
-            border-color: #d8a7b1;
-            cursor: not-allowed;
-        }
-
         .door .day-num {
             font-family: 'Pacifico', cursive;
             font-size: 2.2rem;
             color: var(--hk-hotpink);
-        }
-
-        .door.locked .day-num {
-            color: #b5838d;
         }
 
         .door .lock-icon {
@@ -420,7 +409,7 @@
             4: { 
                 title: "Día 4: Las bancas del parque 🌙", 
                 text: "Nose si te acuerdas cndo te acostaste en mi, en las bancas del parque para ver la velada MSNJSSNSJ nunca pensé q te gustarían ese tipo d cosas, en el momento me pareció chistoso dsp le agarré cariño a ese recuerdo, me sentía calido a tu lado y no solo del físico",
-                img: "velada.jpg"
+                img: "velada.jpeg"
             },
             5: { 
                 title: "Día 5: La Tormenta y la Película 🎬", 
@@ -471,12 +460,12 @@
             16: { 
                 title: "Día 16: Primer Día de Skincare 🧖‍♀️", 
                 text: "Primer día d skincare JAAJJAJAJJA qrisa me dio verte asi acostada tan dura cn la mascarilla asi... y cndo estoy cntigo descanzo d tdoo.",
-                img: "skincare.jpeg"
+                img: "image sikncare.jpeg"
             },
             17: { 
                 title: "Día 17: Panqueques & Nutella 🍓", 
                 text: "Mas lo q heiteaste mis panqueques q habian quedado bnisimos... mas lo q camine para encontrar nutella cn my mama, como 10 negocios hasta que en la Esmeralda encontreee. Linda ella cmo corta las frutillas JAJAJJA",
-                img: "panqq.jpg"
+                img: "panqq.jpeg"
             },
             18: { 
                 title: "Día 18: Nuestra Música 🎀", 
@@ -508,109 +497,4 @@
             },
             24: { 
                 title: "Día 24: ¡Feliz Navidad, mi amor! 🎀🎄", 
-                text: "Yanavidaaad espero q la pases bn cn tus seres queridosss cn tdos tdos, q sea un momento bnito y d calidez, que bonitos recuerdos tengo cntigo espero poder haciendo masymas, estuve hablando cn el waton de traje rojo ymedijooo q si t podias quedar aca q alguien mass t iba a cubrir en la fabrica asiq no le dire a nadie q estas cnmigo ntp, cn mxo cariño yamor t deseo una feliz navidad ❄️❄️🎄🎄\n\n— Rai",
-                img: "ultima.jpeg"
-            }
-        };
-
-        const grid = document.getElementById('grid');
-        const modal = document.getElementById('modal');
-        const modalBody = document.getElementById('modalBody');
-        const closeModal = document.getElementById('closeModal');
-
-        const currentDate = new Date().getDate();
-        const currentMonth = new Date().getMonth() + 1;
-
-        for (let i = 1; i <= 24; i++) {
-            const door = document.createElement('div');
-            door.classList.add('door');
-            
-            const isUnlocked = (currentMonth > 12 || (currentMonth === 12 && currentDate >= i));
-
-            door.innerHTML = `
-                <div class="day-num">${i}</div>
-                <div class="lock-icon">${isUnlocked ? 'Abrir 🎀' : '🔒 Dic ' + i}</div>
-            `;
-
-            if (isUnlocked) {
-                door.classList.add('opened');
-                door.addEventListener('click', () => openBox(i));
-            } else {
-                door.classList.add('locked');
-                door.addEventListener('click', () => {
-                    alert("🎀 ¡Epa! Esta cajita de Hello Kitty se abre el " + i + " de diciembre 🎄✨");
-                });
-            }
-
-            grid.appendChild(door);
-        }
-
-        function openBox(day) {
-            const data = daysData[day];
-            let htmlContent = `<h2>${data.title}</h2>`;
-
-            if (data.img) {
-                htmlContent += `<img src="${data.img}" alt="Recuerdo">`;
-            }
-
-            if (data.ticket) {
-                htmlContent += `
-                    <div class="golden-ticket">
-                        <h3>🎫 BOLETO DE ORO 🎀</h3>
-                        <p>Vale por un día entero haciendo lo que ella quiera y sin poder negarse a nada. ¡Válido por siempre!</p>
-                    </div>
-                `;
-            }
-
-            if (data.music) {
-                htmlContent += `
-                    <div class="music-player">
-                        <div class="music-header">
-                            <div class="music-icon">🎵</div>
-                            <div class="music-info">
-                                <h4>${data.music.song}</h4>
-                                <p>${data.music.artist}</p>
-                                <p style="font-style: italic; color: #ff477e; margin-top: 5px; font-weight: bold;">"${data.music.quote}"</p>
-                            </div>
-                        </div>
-                        <a href="${data.music.link}" target="_blank" class="music-btn">▶ Escuchar canción en YouTube</a>
-                    </div>
-                `;
-            }
-
-            htmlContent += `<p style="white-space: pre-line;">${data.text}</p>`;
-
-            modalBody.innerHTML = htmlContent;
-            modal.classList.add('active');
-        }
-
-        closeModal.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
-
-        const kawaiiSymbols = ['❄️', '🎀', '🌸', '✨', '💖', '🎄'];
-        function createFallingItem() {
-            const item = document.createElement('div');
-            item.classList.add('falling-item');
-            item.innerText = kawaiiSymbols[Math.floor(Math.random() * kawaiiSymbols.length)];
-            item.style.left = Math.random() * window.innerWidth + 'px';
-            item.style.fontSize = (Math.random() * 14 + 12) + 'px';
-            item.style.animationDuration = (Math.random() * 4 + 3) + 's';
-            item.style.opacity = Math.random() * 0.6 + 0.4;
-            document.body.appendChild(item);
-
-            setTimeout(() => {
-                item.remove();
-            }, 7000);
-        }
-
-        setInterval(createFallingItem, 250);
-    </script>
-</body>
-</html>
+                text: "Yanavidaaad espero q la pases
