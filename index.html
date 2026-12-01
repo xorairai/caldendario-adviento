@@ -177,4 +177,7 @@
         }
 
         closeModal.addEventListener('click', () => modal.classList.remove('active'));
-        modal.addEventListener('
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+    </script>
+</body>
+</html>
